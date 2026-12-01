@@ -269,6 +269,11 @@ const riderDocShape = Object.fromEntries(
 
 /** Rider application fields (city, vehicle, CNIC, payout, documents): signup and re-apply. */
 const riderApplicationShape = {
+  /** Where the rider lives (QA: riders gave no address). Pin is optional. */
+  addressLine: zAddressLine("Home address"),
+  area: zAddressLine("Area"),
+  latitude: optional(zLatitude),
+  longitude: optional(zLongitude),
   city: zCity,
   vehicleType: zVehicleType,
   cnicNumber: zCnic,
@@ -285,6 +290,10 @@ const riderReapplyObject = z.object(riderApplicationShape);
 function riderPayoutErrors(raw: RawValues, out: FieldErrors) {
   if (!filled(raw.accountNumber) && !filled(raw.jazzCashNumber)) {
     out.accountNumber = RIDER_PAYOUT_REQUIRED_MSG;
+  }
+  // A map pin needs both coordinates.
+  if (filled(raw.latitude) !== filled(raw.longitude)) {
+    out.latitude = "Pick your home on the map again";
   }
 }
 

@@ -10,6 +10,7 @@ import {
   normalizePkIban,
   normalizePkMobile,
   optional,
+  zAddressLine,
   zBusinessName,
   zCity,
   zCnic,
@@ -97,6 +98,9 @@ export const riderQuickAddSchema = z.object({
   email: optional(zEmail),
   password: zTempPassword,
   cnicNumber: zCnic,
+  // Admin quick-add: address optional (the rider can be asked later).
+  addressLine: optional(zAddressLine("Home address")),
+  area: optional(zAddressLine("Area")),
   city: zCity,
   vehicleType: zVehicleType,
   accountTitle: optional(zPersonName),

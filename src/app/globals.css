@@ -19,6 +19,8 @@
 }
 
 .dark {
+  /* Native controls (select menus, date pickers, scrollbars, autofill) follow the theme. */
+  color-scheme: dark;
   --background: #020617;
   --foreground: #e2e8f0;
 

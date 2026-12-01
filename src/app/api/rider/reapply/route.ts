@@ -16,7 +16,7 @@ const CNIC_TAKEN_MSG = "This CNIC is already registered to another rider.";
  * password) which stay as they are.
  *
  * Body: { city, vehicleType, cnicNumber, accountTitle?, accountNumber?, bankName?,
- *         jazzCashNumber?, photoUrl, cnicUrl, cnicBackUrl, licenseUrl, bikeUrl, bikeCardUrl }
+ *         jazzCashNumber?, addressLine, area, latitude?, longitude?, photoUrl, cnicUrl, cnicBackUrl, licenseUrl, bikeUrl, bikeCardUrl }
  * 200 { riderId, approvalStatus: "PENDING" } · 400 { fieldErrors } · 401 · 403 not a
  * rider / not rejected · 409 { fieldErrors: { cnicNumber } } · 429
  */
@@ -46,6 +46,10 @@ export async function POST(req: Request) {
     const updated = await prisma.rider.updateMany({
       where: { id: rider.id, approvalStatus: "REJECTED" },
       data: {
+        addressLine: d.addressLine,
+        area: d.area,
+        homeLatitude: d.latitude ?? null,
+        homeLongitude: d.longitude ?? null,
         city: d.city,
         vehicleType: d.vehicleType,
         cnicNumber: d.cnicNumber,

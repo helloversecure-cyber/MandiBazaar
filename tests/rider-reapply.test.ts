@@ -42,6 +42,8 @@ import { seedStandardFixtures, type Fixtures } from "./helpers/fixtures";
 const META = { ipAddress: "127.0.0.1", userAgent: "vitest" };
 
 const VALID = {
+  addressLine: "House 7, Street 2",
+  area: "Johar Town",
   city: "Lahore",
   vehicleType: "Bike",
   cnicNumber: "35202-1234567-1",
@@ -162,6 +164,8 @@ describeDb("rejected riders and re-apply", () => {
       reviewNotes: null,
       isActive: false,
       status: "OFFLINE",
+      addressLine: "House 7, Street 2",
+      area: "Johar Town",
       city: "Lahore",
       vehicleType: "Car",
       cnicNumber: "35202-1234567-1",

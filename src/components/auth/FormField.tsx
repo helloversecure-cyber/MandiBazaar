@@ -5,8 +5,9 @@ import { FieldLabel } from "@/components/ui/FieldLabel";
 import { FieldError, inputClass } from "@/components/ui/FieldError";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 
+// Theme colours (bg-app / bg-card / text-ink) so fields match in dark mode.
 const BASE =
-  "w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2";
+  "w-full rounded-xl border bg-app px-4 py-3 text-sm text-ink placeholder:text-ink-subtle outline-none focus:bg-card focus:ring-2";
 
 type Common = {
   name: string;

@@ -30,6 +30,7 @@ export async function POST(req: Request) {
 
     const {
       fullName, phone, email, password, city, vehicleType, cnicNumber,
+      addressLine, area, latitude, longitude,
       accountNumber, accountTitle, bankName, jazzCashNumber,
       photoUrl, cnicUrl, cnicBackUrl, licenseUrl, bikeUrl, bikeCardUrl,
     } = v.data;
@@ -84,6 +85,10 @@ export async function POST(req: Request) {
         userId: user.id,
         name: fullName,
         phone,
+        addressLine,
+        area,
+        homeLatitude: latitude ?? null,
+        homeLongitude: longitude ?? null,
         city,
         vehicleType,
         cnicNumber,

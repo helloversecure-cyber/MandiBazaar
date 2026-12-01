@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -66,6 +67,9 @@ export function Header({
   const count = useCartStore((s) => s.count);
   // W12: "Send a list" only when list bidding is on for this person (beta testers too).
   const listsOn = useListBidding();
+  const pathname = usePathname();
+  // No "Send a list" link while already on the Send a list page.
+  const showSendList = listsOn && !pathname?.startsWith("/lists/new");
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -381,7 +385,7 @@ export function Header({
                 {c.label}
               </Link>
             ))}
-            {listsOn && (
+            {showSendList && (
               <Link
                 href="/lists/new"
                 className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold text-brand-700 hover:bg-card"
@@ -441,7 +445,7 @@ export function Header({
                   {c.label}
                 </Link>
               ))}
-              {listsOn && (
+              {showSendList && (
                 <Link
                   href="/lists/new"
                   className="rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-700 hover:bg-app"

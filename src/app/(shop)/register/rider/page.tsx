@@ -13,12 +13,17 @@ import { PK_CITIES, VEHICLE_TYPES } from "@/lib/validators/pk";
 import { RIDER_DOC_FIELDS, validateRiderSignup } from "@/lib/validators/signup-forms";
 import { formatMobile } from "@/lib/forms/masks";
 import { VerifyEmailNotice } from "@/components/auth/VerifyEmailNotice";
+import { LocationPicker } from "@/components/geo/LocationPicker";
 
 type RiderForm = {
   fullName: string;
   phone: string;
   email: string;
   password: string;
+  addressLine: string;
+  area: string;
+  latitude: string;
+  longitude: string;
   city: string;
   vehicleType: string;
   cnicNumber: string;
@@ -57,6 +62,10 @@ export default function RiderRegisterPage() {
     phone: "",
     email: "",
     password: "",
+    addressLine: "",
+    area: "",
+    latitude: "",
+    longitude: "",
     city: "Lahore",
     vehicleType: "Bike",
     cnicNumber: "",
@@ -241,6 +250,49 @@ export default function RiderRegisterPage() {
                 error={fe.get("cnicNumber")}
               />
             </div>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-sm font-bold uppercase tracking-wide text-ink-subtle">Home address</h2>
+            <p className="text-xs text-ink-subtle">
+              Where you live. MandiBazaar uses it for your application and to offer deliveries near you.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <TextField
+                name="addressLine"
+                label="House / street"
+                required
+                placeholder="e.g. House 12, Street 4"
+                autoComplete="street-address"
+                maxLength={120}
+                value={form.addressLine}
+                onChange={(e) => set("addressLine", e.target.value)}
+                error={fe.get("addressLine")}
+              />
+              <TextField
+                name="area"
+                label="Area"
+                required
+                placeholder="e.g. Model Town"
+                maxLength={120}
+                value={form.area}
+                onChange={(e) => set("area", e.target.value)}
+                error={fe.get("area")}
+              />
+            </div>
+            <LocationPicker
+              label="Home location (optional)"
+              help="Helps us match deliveries near you."
+              latitude={form.latitude}
+              longitude={form.longitude}
+              latitudeError={fe.get("latitude")}
+              longitudeError={fe.get("longitude")}
+              onChange={(next) => {
+                setForm((f) => ({ ...f, ...next }));
+                fe.clear("latitude");
+                fe.clear("longitude");
+              }}
+            />
           </section>
 
           <section className="space-y-3">

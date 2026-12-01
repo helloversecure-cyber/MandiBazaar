@@ -124,6 +124,8 @@ export async function createRiderWithLogin(actor: { id: string }, raw: unknown) 
         bankName: d.bankName || null,
         jazzCashNumber: d.jazzCashNumber || null,
         cnicNumber: d.cnicNumber,
+        addressLine: d.addressLine || null,
+        area: d.area || null,
         city: d.city,
         vehicleType: d.vehicleType,
         ...docs.value,
