@@ -3,7 +3,8 @@ import Link from "next/link";
 import { InfoPage } from "@/components/shop/InfoPage";
 import { getSiteInfo, rupees } from "@/lib/shop/site-info";
 
-export const dynamic = "force-dynamic";
+/** Same for everyone: cached at the edge, refreshed every 5 minutes. */
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "FAQ",

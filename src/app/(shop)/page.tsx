@@ -19,9 +19,14 @@ import type { ProductCardData } from "@/components/products/ProductCard";
 import { getRatings, type Rating } from "@/lib/shop/catalog";
 import { activeApproved, getHomeClaims, getHotCategoryBanners } from "@/lib/shop/home";
 
-/** Always fetch live catalog — never serve a stale empty/full homepage. */
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+/**
+ * The home page is the same for everyone, so Vercel keeps a copy at the edge
+ * and rebuilds it in the background at most once a minute. Visitors get the
+ * cached copy instantly instead of waiting for a fresh render in the US.
+ * Prices, stock and the cart are always checked live on the product, cart
+ * and checkout pages.
+ */
+export const revalidate = 60;
 
 /** Specialty rails need enough real products — never pad one item into every section. */
 const MIN_SECTION = 4;
@@ -211,7 +216,10 @@ async function getHomeData() {
       catalogCount,
       fromDb: true,
     };
-  } catch {
+  } catch (e) {
+    // During a background refresh, failing keeps the last good page on the
+    // edge instead of replacing it with an empty one for a minute.
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw e;
     return {
       flashDeals: [],
       bestSellers: [],

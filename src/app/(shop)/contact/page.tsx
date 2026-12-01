@@ -4,7 +4,8 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { InfoPage, InfoSection } from "@/components/shop/InfoPage";
 import { formatPhone, getSiteInfo, whatsappLink } from "@/lib/shop/site-info";
 
-export const dynamic = "force-dynamic";
+/** Same for everyone: cached at the edge, refreshed every 5 minutes. */
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Contact us",
