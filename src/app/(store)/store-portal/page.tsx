@@ -116,7 +116,7 @@ function StoreDashboardContent() {
       </p>
 
       {appliedMsg && (
-        <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+        <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
           {appliedMsg}
         </div>
       )}
@@ -253,10 +253,10 @@ function StoreDashboardContent() {
                 {formatCurrency(p.salePrice ?? p.price)}
               </p>
               {Boolean(p.pendingChanges) && (
-                <p className="text-xs font-medium text-sky-700">Changes pending review</p>
+                <p className="text-xs font-medium text-sky-700 dark:text-sky-200">Changes pending review</p>
               )}
               {p.moderationNote && !p.pendingChanges && (
-                <p className="text-xs text-red-700">Declined by MandiBazaar: {p.moderationNote}</p>
+                <p className="text-xs text-red-700 dark:text-red-200">Declined by MandiBazaar: {p.moderationNote}</p>
               )}
             </div>
             <div className="flex shrink-0 gap-2">
@@ -270,7 +270,7 @@ function StoreDashboardContent() {
                 type="button"
                 disabled={deletingId === p.id}
                 onClick={() => void deleteProduct(p)}
-                className="rounded-full border border-red-200 bg-card px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-60"
+                className="rounded-full border border-red-200 bg-card px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-60 dark:border-red-500/30"
               >
                 {deletingId === p.id ? "…" : "Delete"}
               </button>

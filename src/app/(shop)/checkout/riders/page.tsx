@@ -161,7 +161,7 @@ export default function ChooseRiderPage() {
     <ShopContainer width="md" className="py-6">
       <PageHeader title="Choose your rider" subtitle="Riders bid for your delivery — pick the one you want." badge="Checkout" />
 
-      {error && <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-500/10">{error}</p>}
 
       {phase === "loading" && (
         <div className="flex items-center justify-center py-16 text-ink-subtle">
@@ -177,7 +177,7 @@ export default function ChooseRiderPage() {
       )}
 
       {phase === "accepted" && req && (
-        <div className="rounded-2xl border border-emerald-200 bg-card p-8 text-center shadow-card">
+        <div className="rounded-2xl border border-emerald-200 bg-card p-8 text-center shadow-card dark:border-emerald-500/30">
           <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
           <h2 className="mt-3 text-xl font-extrabold text-ink">Rider selected</h2>
           <p className="mt-2 text-sm text-ink-muted">
@@ -193,7 +193,7 @@ export default function ChooseRiderPage() {
 
       {phase === "waiting" && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <div className="flex items-center gap-2 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
             <Clock className="h-4 w-4" />
             Waiting for riders to bid… new offers appear here automatically.
             {req?.expiresAt && (
@@ -224,7 +224,7 @@ export default function ChooseRiderPage() {
                 className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-sm"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-200">
                     <Bike className="h-5 w-5" />
                   </div>
                   <div>

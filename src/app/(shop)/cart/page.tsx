@@ -255,7 +255,7 @@ export default function CartPage() {
     return (
       <ShopContainer width="md">
         {notice && (
-          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200" role="alert">
             {notice}
           </div>
         )}
@@ -283,7 +283,7 @@ export default function CartPage() {
       />
 
       {isGuest && (
-        <div className="mb-6 rounded-xl border border-brand-100 bg-brand-50 px-4 py-3 text-sm text-brand-800">
+        <div className="mb-6 rounded-xl border border-brand-100 bg-brand-50 px-4 py-3 text-sm text-brand-800 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-200">
           You are shopping as a guest.{" "}
           <Link
             href="/login?callbackUrl=/cart"
@@ -296,14 +296,14 @@ export default function CartPage() {
       )}
 
       {notice && quote.stockIssues.length === 0 && (
-        <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+        <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200" role="alert">
           {notice}
         </div>
       )}
 
       {quote.stockIssues.length > 0 && (
         <div
-          className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+          className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
           role="alert"
         >
           <p className="flex items-center gap-2 font-semibold">
@@ -433,12 +433,12 @@ export default function CartPage() {
                 </p>
               )}
               {fd.threshold > 0 && !quote.isFreeDelivery && (
-                <div className="rounded-xl bg-brand-50 px-3 py-2.5 text-xs text-brand-800">
+                <div className="rounded-xl bg-brand-50 px-3 py-2.5 text-xs text-brand-800 dark:bg-brand-500/10 dark:text-brand-200">
                   <p>
                     Add <strong>{formatCurrency(fd.shortBy)}</strong> more of products for free
                     delivery (Rs {fd.threshold.toLocaleString("en-PK")}+)
                   </p>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-brand-100">
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-brand-100 dark:bg-brand-500/10">
                     <div
                       className="h-full rounded-full bg-brand-600 transition-all"
                       style={{ width: `${fd.progressPct}%` }}
@@ -466,7 +466,7 @@ export default function CartPage() {
 
             {!quote.minimumOrder.met && quote.minimumOrder.message && (
               <div
-                className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs font-medium text-amber-900"
+                className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs font-medium text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
                 role="alert"
               >
                 {quote.minimumOrder.message}
@@ -505,7 +505,7 @@ export default function CartPage() {
                   Proceed to checkout
                 </Button>
                 {blockers[0] && (
-                  <p className="mt-2 text-center text-xs text-amber-800">{blockers[0]}</p>
+                  <p className="mt-2 text-center text-xs text-amber-800 dark:text-amber-200">{blockers[0]}</p>
                 )}
               </>
             )}
@@ -516,11 +516,11 @@ export default function CartPage() {
               Continue shopping
             </Link>
             {listsOn && !isGuest && (
-              <div className="mt-4 rounded-xl border border-dashed border-brand-200 p-3 text-center text-xs text-ink-muted">
+              <div className="mt-4 rounded-xl border border-dashed border-brand-200 p-3 text-center text-xs text-ink-muted dark:border-brand-500/30">
                 <p>Need items that aren&apos;t in the catalogue?</p>
                 <Link
                   href="/lists/new?from=cart"
-                  className="mt-1 inline-flex items-center justify-center font-semibold text-brand-700 hover:underline max-md:min-h-[44px]"
+                  className="mt-1 inline-flex items-center justify-center font-semibold text-brand-700 hover:underline max-md:min-h-[44px] dark:text-brand-200"
                 >
                   + Add custom items and let stores bid
                 </Link>

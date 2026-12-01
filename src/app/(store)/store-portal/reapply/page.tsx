@@ -12,7 +12,7 @@ import { StoreSignupForm } from "@/components/store/StoreSignupForm";
  */
 export default function ReapplyPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-emerald-50/80 to-slate-50 px-4 py-10">
+    <div className="min-h-screen bg-gradient-to-b from-emerald-50/80 to-slate-50 px-4 py-10 dark:from-emerald-500/5 dark:to-transparent">
       <div className="mx-auto max-w-2xl">
         <Link
           href="/store-portal"

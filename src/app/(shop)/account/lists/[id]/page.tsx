@@ -12,6 +12,7 @@ import { useConfirm, useToast } from "@/components/ui/feedback";
 import { Countdown, ListStatusBadge, RoundBadge, addressLine } from "@/components/lists/ListBits";
 import { ListLinesEditor, type CategoryOption } from "@/components/lists/ListLinesEditor";
 import { OfferCard } from "@/components/lists/OfferCard";
+import { useListBidding } from "@/components/lists/useListBidding";
 import { AcceptOfferDialog, type AcceptResult } from "@/components/lists/AcceptOfferDialog";
 import type { ListDetail, Offer, SavedAddress } from "@/components/lists/types";
 import {
@@ -30,6 +31,8 @@ import { formatCurrency } from "@/lib/utils";
 const REFRESH_MS = 10_000;
 
 export default function ListDetailPage() {
+  // "Send a new list" only while the feature is on for this person.
+  const listsOn = useListBidding();
   const params = useParams<{ id: string }>();
   const id = params.id;
   const router = useRouter();
@@ -298,7 +301,7 @@ export default function ListDetailPage() {
             View order {list.orderNumber}
           </Button>
         )}
-        {(list.status === "NO_STORES" || list.status === "EXPIRED") && (
+        {listsOn && (list.status === "NO_STORES" || list.status === "EXPIRED") && (
           <Button href="/lists/new" size="sm" variant="outline" className="mt-3">
             Send a new list
           </Button>

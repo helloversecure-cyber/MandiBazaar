@@ -92,6 +92,8 @@ export async function GET(req: NextRequest) {
           isActive: rider.isActive,
           approvalStatus: rider.approvalStatus,
           reviewNotes: rider.reviewNotes,
+          addressLine: rider.addressLine,
+          area: rider.area,
           city: rider.city,
           vehicleType: rider.vehicleType,
           photoUrl: rider.photoUrl,
@@ -847,6 +849,8 @@ async function updateRiderProfile(
   rider: {
     id: string;
     vehicleType: string;
+    addressLine: string | null;
+    area: string | null;
     accountNumber: string | null;
     accountTitle: string | null;
     bankName: string | null;
@@ -860,6 +864,8 @@ async function updateRiderProfile(
 
   const data: Prisma.RiderUpdateInput = {};
   if (d.vehicleType !== undefined && d.vehicleType !== rider.vehicleType) data.vehicleType = d.vehicleType;
+  if (d.addressLine !== undefined && d.addressLine !== rider.addressLine) data.addressLine = d.addressLine;
+  if (d.area !== undefined && d.area !== rider.area) data.area = d.area;
   if (d.accountNumber !== undefined) data.accountNumber = d.accountNumber;
   if (d.accountTitle !== undefined) data.accountTitle = d.accountTitle;
   if (d.bankName !== undefined) data.bankName = d.bankName;
@@ -870,16 +876,26 @@ async function updateRiderProfile(
     data.bankName = null;
   }
 
-  const nextAccount = data.accountNumber !== undefined ? (data.accountNumber as string | null) : rider.accountNumber;
-  const nextJazz = data.jazzCashNumber !== undefined ? (data.jazzCashNumber as string | null) : rider.jazzCashNumber;
-  if (!nextAccount && !nextJazz) {
-    return apiFieldErrors({
-      accountNumber: "Keep at least one payout method: a bank account or a JazzCash number",
-    });
-  }
-  const nextTitle = data.accountTitle !== undefined ? (data.accountTitle as string | null) : rider.accountTitle;
-  if (!nextTitle) {
-    return apiFieldErrors({ accountTitle: "Enter the account holder's name" });
+  // Payout rules apply only when payout details change: a rider without saved
+  // payout details (e.g. added by an admin) can still update their address or
+  // vehicle (QA).
+  const payoutTouched =
+    data.accountNumber !== undefined ||
+    data.jazzCashNumber !== undefined ||
+    data.accountTitle !== undefined ||
+    data.bankName !== undefined;
+  if (payoutTouched) {
+    const nextAccount = data.accountNumber !== undefined ? (data.accountNumber as string | null) : rider.accountNumber;
+    const nextJazz = data.jazzCashNumber !== undefined ? (data.jazzCashNumber as string | null) : rider.jazzCashNumber;
+    if (!nextAccount && !nextJazz) {
+      return apiFieldErrors({
+        accountNumber: "Keep at least one payout method: a bank account or a JazzCash number",
+      });
+    }
+    const nextTitle = data.accountTitle !== undefined ? (data.accountTitle as string | null) : rider.accountTitle;
+    if (!nextTitle) {
+      return apiFieldErrors({ accountTitle: "Enter the account holder's name" });
+    }
   }
   if (Object.keys(data).length === 0) return apiError("No changes to save", 400);
 
@@ -898,6 +914,8 @@ async function updateRiderProfile(
     },
     newValue: {
       ...(data.vehicleType !== undefined ? { vehicleType: data.vehicleType } : {}),
+      ...(data.addressLine !== undefined ? { addressLine: data.addressLine } : {}),
+      ...(data.area !== undefined ? { area: data.area } : {}),
       ...(data.accountNumber !== undefined ? { accountNumber: maskTail(data.accountNumber as string | null) } : {}),
       ...(data.jazzCashNumber !== undefined ? { jazzCashNumber: maskTail(data.jazzCashNumber as string | null) } : {}),
       ...(data.bankName !== undefined ? { bankName: data.bankName } : {}),

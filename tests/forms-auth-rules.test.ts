@@ -212,12 +212,29 @@ describe("rider signup (S3)", () => {
     phone: "03001234567",
     email: "bilal@gmail.com",
     password: "Rider2026",
+    addressLine: "House 12, Street 4",
+    area: "Model Town",
     city: "Lahore",
     vehicleType: "Bike",
     cnicNumber: "35202-1234567-1",
     accountNumber: "PK36 SCBL 0000 0011 2345 6702",
     ...docs,
   };
+  it("needs a home address and area; a map pin needs both coordinates", () => {
+    const noAddr = validateRiderSignup({ ...rider, addressLine: "", area: "" });
+    expect(noAddr.success).toBe(false);
+    if (!noAddr.success) {
+      expect(noAddr.errors.addressLine).toBe("Home address must be 3–120 characters");
+      expect(noAddr.errors.area).toBe("Area must be 3–120 characters");
+    }
+    const halfPin = validateRiderSignup({ ...rider, latitude: "31.5", longitude: "" });
+    expect(halfPin.success).toBe(false);
+    if (!halfPin.success) expect(halfPin.errors.latitude).toBe("Pick your home on the map again");
+    const pin = validateRiderSignup({ ...rider, latitude: "31.52", longitude: "74.35" });
+    expect(pin.success).toBe(true);
+    if (pin.success) expect(pin.data).toMatchObject({ addressLine: "House 12, Street 4", latitude: 31.52, longitude: 74.35 });
+  });
+
   it("accepts IBAN or account number in the account field", () => {
     const r = validateRiderSignup(rider);
     expect(r.success).toBe(true);

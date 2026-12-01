@@ -54,16 +54,21 @@ export default function AdminReportsPage() {
   const [range, setRange] = useState("last30");
   const [data, setData] = useState<Data | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     setLoading(true);
-    fetch(`/api/admin/dashboard?range=${range}`)
+    setError("");
+    fetch(`/api/admin/dashboard?range=${range}`, { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => {
         if (d.success) setData(d.data);
+        else setError(d.error || "Could not load the report.");
       })
+      .catch(() => setError("Could not load the report. Check your connection."))
       .finally(() => setLoading(false));
-  }, [range]);
+  }, [range, attempt]);
 
   function exportCsv() {
     if (!data) return;
@@ -127,6 +132,19 @@ export default function AdminReportsPage() {
       </div>
 
       {loading && <div className="mt-6 skeleton h-32 rounded-3xl" />}
+
+      {!loading && error && (
+        <div role="alert" className="mt-6 rounded-2xl border border-line bg-card p-6 text-center">
+          <p className="text-sm text-ink-muted">{error}</p>
+          <button
+            type="button"
+            onClick={() => setAttempt((n) => n + 1)}
+            className="mt-3 rounded-full border-2 border-line px-4 py-1.5 text-sm font-semibold text-ink hover:border-brand-300"
+          >
+            Try again
+          </button>
+        </div>
+      )}
 
       {!loading && data && (
         <>

@@ -22,7 +22,11 @@ type RiderRow = {
   id: string;
   name: string;
   phone: string;
+  addressLine: string | null;
+  area: string | null;
   city: string | null;
+  homeLatitude: number | null;
+  homeLongitude: number | null;
   vehicleType: string | null;
   cnicNumber: string | null;
   photoUrl: string | null;
@@ -52,6 +56,8 @@ const EMPTY_FORM = {
   email: "",
   password: "",
   cnicNumber: "",
+  addressLine: "",
+  area: "",
   city: "",
   vehicleType: "Bike",
   accountTitle: "",
@@ -382,6 +388,8 @@ export default function AdminRidersPage() {
         {input("phone", { label: "Mobile", placeholder: "03001234567", inputMode: "tel", maxLength: 16 })}
         {input("email", { label: "Email (used to sign in)", type: "email", placeholder: "ali@gmail.com", maxLength: 100 })}
         {input("cnicNumber", { label: "CNIC", placeholder: "35202-1234567-1", inputMode: "numeric", maxLength: 15 })}
+        {input("addressLine", { label: "Home address (optional)", placeholder: "House 12, Street 4", maxLength: 120 })}
+        {input("area", { label: "Area (optional)", placeholder: "Model Town", maxLength: 120 })}
         <label className="block text-sm">
           <span className="mb-1 block font-medium text-ink-muted">City</span>
           <select
@@ -542,6 +550,22 @@ export default function AdminRidersPage() {
                     {r.bankName ? ` · ${r.bankName}` : ""}
                   </p>
                   <p className="text-xs text-ink-subtle">CNIC: {r.cnicNumber || "—"}</p>
+                  <p className="break-words text-xs text-ink-subtle">
+                    Home: {[r.addressLine, r.area, r.city].filter(Boolean).join(", ") || "not given"}
+                    {r.homeLatitude != null && r.homeLongitude != null && (
+                      <>
+                        {" · "}
+                        <a
+                          href={`https://www.google.com/maps?q=${r.homeLatitude},${r.homeLongitude}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-brand-600 underline"
+                        >
+                          Map
+                        </a>
+                      </>
+                    )}
+                  </p>
                   {canSeePay && r.unpaid && (
                     <p className={`mt-1 text-xs font-semibold ${r.unpaid.count ? "text-amber-700" : "text-ink-subtle"}`}>
                       Unpaid: {r.unpaid.count} {r.unpaid.count === 1 ? "delivery" : "deliveries"} ·{" "}

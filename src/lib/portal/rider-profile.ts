@@ -1,6 +1,7 @@
 /**
  * Rider "My profile" + "My earnings" rules (QA O6). Pure — client + server.
  * Name, phone, city and CNIC are fixed after signup (admin changes them).
+ * The home address (house/street, area) can be updated by the rider.
  */
 import { z } from "zod";
 import {
@@ -8,6 +9,7 @@ import {
   normalizeBankAccount,
   normalizePkIban,
   optional,
+  zAddressLine,
   zBusinessName,
   zJazzCash,
   zPersonName,
@@ -31,6 +33,8 @@ export const zRiderAccount = z.string({ message: MSG.bankAccount }).transform((v
 export const riderProfileUpdateSchema = z
   .object({
     vehicleType: optional(zVehicleType),
+    addressLine: optional(zAddressLine("Home address")),
+    area: optional(zAddressLine("Area")),
     accountTitle: optional(zPersonName),
     bankName: optional(zBusinessName),
     accountNumber: optional(zRiderAccount),

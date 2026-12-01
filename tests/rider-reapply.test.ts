@@ -42,6 +42,8 @@ import { seedStandardFixtures, type Fixtures } from "./helpers/fixtures";
 const META = { ipAddress: "127.0.0.1", userAgent: "vitest" };
 
 const VALID = {
+  addressLine: "House 7, Street 2",
+  area: "Johar Town",
   city: "Lahore",
   vehicleType: "Bike",
   cnicNumber: "35202-1234567-1",
@@ -91,6 +93,32 @@ describeDb("rejected riders and re-apply", () => {
     });
     auth.session = null;
     auth.authorization = null;
+  });
+
+  it("a rider with no payout details saved can still update their address and vehicle", async () => {
+    await prisma.rider.update({
+      where: { id: f.R3.id },
+      data: { accountNumber: null, jazzCashNumber: null, accountTitle: null, bankName: null },
+    });
+    asUser({ id: r3UserId }, "RIDER");
+    const res = await riderPatch(
+      json("http://localhost/api/rider", "PATCH", {
+        action: "UPDATE_PROFILE",
+        addressLine: "House 12 Street 4",
+        area: "Gulberg",
+        vehicleType: "Car",
+      })
+    );
+    expect(res.status).toBe(200);
+    const r = await prisma.rider.findUniqueOrThrow({ where: { id: f.R3.id } });
+    expect(r).toMatchObject({ addressLine: "House 12 Street 4", area: "Gulberg", vehicleType: "Car" });
+
+    // Changing payout details still needs a complete payout method.
+    const bad = await riderPatch(
+      json("http://localhost/api/rider", "PATCH", { action: "UPDATE_PROFILE", bankName: "Meezan Bank" })
+    );
+    expect(bad.status).toBe(400);
+    expect((await bad.json()).fieldErrors.accountNumber).toMatch(/at least one payout method/);
   });
 
   it("a rejected rider can sign in with signInWithPassword", async () => {
@@ -162,6 +190,8 @@ describeDb("rejected riders and re-apply", () => {
       reviewNotes: null,
       isActive: false,
       status: "OFFLINE",
+      addressLine: "House 7, Street 2",
+      area: "Johar Town",
       city: "Lahore",
       vehicleType: "Car",
       cnicNumber: "35202-1234567-1",

@@ -11,6 +11,7 @@ import {
   UserCircle,
   TrendingUp,
   HelpCircle,
+  Bell,
 } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import type { NavGroup } from "@/components/dashboard/nav";
@@ -24,6 +25,7 @@ const GROUPS: NavGroup[] = [
       { href: "/rider-portal/remittances", label: "Cash to MandiBazaar", short: "Cash", icon: Wallet },
       { href: "/rider-portal/earnings", label: "My earnings", short: "Earnings", icon: TrendingUp },
       { href: "/rider-portal/profile", label: "My profile", short: "Profile", icon: UserCircle },
+      { href: "/rider-portal/notifications", label: "Notifications", short: "Alerts", icon: Bell },
       // F6: reopen the welcome tour any time
       { href: "/onboarding/rider?force=1&next=/rider-portal", label: "Guide", icon: HelpCircle },
     ],

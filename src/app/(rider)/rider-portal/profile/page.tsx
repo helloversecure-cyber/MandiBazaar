@@ -11,6 +11,8 @@ import { riderProfileUpdateSchema } from "@/lib/portal/rider-profile";
 type Profile = {
   name: string;
   phone: string;
+  addressLine: string | null;
+  area: string | null;
   city: string | null;
   vehicleType: string;
   status: string;
@@ -43,6 +45,8 @@ export default function RiderProfilePage() {
   const fe = useFieldErrors();
   const [p, setP] = useState<Profile | null>(null);
   const [vehicleType, setVehicleType] = useState("");
+  const [addressLine, setAddressLine] = useState("");
+  const [area, setArea] = useState("");
   const [accountTitle, setAccountTitle] = useState("");
   const [bankName, setBankName] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
@@ -56,6 +60,8 @@ export default function RiderProfilePage() {
       const r: Profile = json.data.rider;
       setP(r);
       setVehicleType(r.vehicleType || "");
+      setAddressLine(r.addressLine || "");
+      setArea(r.area || "");
       setAccountTitle(r.accountTitle || "");
       setBankName(r.bankName || "");
       setAccountNumber("");
@@ -71,6 +77,8 @@ export default function RiderProfilePage() {
     e.preventDefault();
     const values = {
       vehicleType: vehicleType !== p?.vehicleType ? vehicleType : "",
+      addressLine: addressLine !== (p?.addressLine || "") ? addressLine : "",
+      area: area !== (p?.area || "") ? area : "",
       accountTitle: accountTitle !== (p?.accountTitle || "") ? accountTitle : "",
       bankName: bankName !== (p?.bankName || "") ? bankName : "",
       accountNumber,
@@ -110,6 +118,7 @@ export default function RiderProfilePage() {
         <h2 className="mb-2 font-bold text-ink">Details</h2>
         <Row label="Name" value={p.name} />
         <Row label="Phone" value={p.phone} />
+        <Row label="Home address" value={[p.addressLine, p.area].filter(Boolean).join(", ")} />
         <Row label="City" value={p.city} />
         <Row label="CNIC" value={p.cnicMasked} />
         <Row label="Vehicle" value={p.vehicleType} />
@@ -131,11 +140,38 @@ export default function RiderProfilePage() {
       </section>
 
       <form onSubmit={save} noValidate className="mt-6 space-y-4 rounded-2xl border border-line bg-card p-5 shadow-sm">
-        <h2 className="font-bold text-ink">Update vehicle &amp; payout details</h2>
+        <h2 className="font-bold text-ink">Update address, vehicle &amp; payout details</h2>
         <p className="text-xs text-ink-subtle">
           Leave a number empty to keep the one saved now. Keep at least one payout
           method (bank account or JazzCash).
         </p>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="text-sm font-medium text-ink-muted" htmlFor="addressLine">Home address (house / street)</label>
+            <input
+              id="addressLine"
+              className={inputCls(fe.has("addressLine"))}
+              maxLength={120}
+              placeholder="e.g. House 12, Street 4"
+              value={addressLine}
+              onChange={(e) => setAddressLine(e.target.value)}
+            />
+            <FieldError message={fe.get("addressLine")} />
+          </div>
+          <div>
+            <label className="text-sm font-medium text-ink-muted" htmlFor="area">Area</label>
+            <input
+              id="area"
+              className={inputCls(fe.has("area"))}
+              maxLength={120}
+              placeholder="e.g. Model Town"
+              value={area}
+              onChange={(e) => setArea(e.target.value)}
+            />
+            <FieldError message={fe.get("area")} />
+          </div>
+        </div>
 
         <div>
           <label className="text-sm font-medium text-ink-muted" htmlFor="vehicleType">Vehicle type</label>

@@ -55,8 +55,8 @@ export function FreeDeliveryAlert() {
           className={cn(
             "sticky top-[var(--header-offset,0px)] z-40 border-b shadow-sm",
             isFree
-              ? "border-emerald-200 bg-gradient-to-r from-emerald-50 via-brand-50 to-teal-50"
-              : "border-amber-200/80 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50"
+              ? "border-emerald-200 bg-gradient-to-r from-emerald-50 via-brand-50 to-teal-50 dark:border-emerald-500/30 dark:from-emerald-950 dark:via-slate-900 dark:to-emerald-950"
+              : "border-amber-200/80 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 dark:border-amber-500/30 dark:from-amber-950/60 dark:via-slate-900 dark:to-amber-950/60"
           )}
           role="status"
           aria-live="polite"
@@ -79,22 +79,22 @@ export function FreeDeliveryAlert() {
 
             <div className="min-w-0 flex-1">
               {isFree ? (
-                <p className="text-xs font-bold text-emerald-800 sm:text-sm">
+                <p className="text-xs font-bold text-emerald-800 dark:text-emerald-200 sm:text-sm">
                   Free delivery — your cart qualifies
                   {threshold > 0 && productTotal >= threshold
                     ? ` (Rs ${threshold.toLocaleString("en-PK")}+ of products)`
                     : ""}
                 </p>
               ) : (
-                <p className="text-xs font-semibold text-amber-900 sm:text-sm">
+                <p className="text-xs font-semibold text-amber-900 dark:text-amber-100 sm:text-sm">
                   Free delivery alert — add{" "}
-                  <span className="font-black text-accent-600">
+                  <span className="font-black text-accent-600 dark:text-accent-400">
                     {formatCurrency(remaining)}
                   </span>{" "}
                   more of products for free delivery
                 </p>
               )}
-              <div className="mt-1.5 h-1.5 max-w-md overflow-hidden rounded-full bg-card/80 ring-1 ring-black/5">
+              <div className="mt-1.5 h-1.5 max-w-md overflow-hidden rounded-full bg-card/80 ring-1 ring-black/5 dark:ring-white/10">
                 <div
                   className={cn(
                     "h-full rounded-full transition-all duration-500",

@@ -15,29 +15,56 @@ function ConfirmationContent() {
   const orderNumber = sp.get("order");
   const [order, setOrder] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(true);
+  // Why the order didn't load: missing (404) vs. signed out / offline, which
+  // must not read as "Order not found" right after a payment.
+  const [failure, setFailure] = useState<"" | "notFound" | "signIn" | "network">("");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!orderNumber) {
+      setFailure("notFound");
       setLoading(false);
       return;
     }
-    fetch(`/api/orders/${orderNumber}`)
-      .then((r) => r.json())
-      .then((d) => {
+    setLoading(true);
+    setFailure("");
+    fetch(`/api/orders/${encodeURIComponent(orderNumber)}`, { cache: "no-store" })
+      .then(async (r) => {
+        const d = await r.json().catch(() => ({}));
         if (d.success) setOrder(d.data);
+        else setFailure(r.status === 401 ? "signIn" : r.status === 404 ? "notFound" : "network");
       })
+      .catch(() => setFailure("network"))
       .finally(() => setLoading(false));
-  }, [orderNumber]);
+  }, [orderNumber, attempt]);
 
   if (loading) return <div className="p-16 text-center">Verifying order...</div>;
 
   if (!order) {
+    const copy =
+      failure === "signIn"
+        ? { title: "Please sign in", body: "Sign in to see your order. Your order and payment are safe." }
+        : failure === "network"
+          ? { title: "Couldn't load your order", body: "Your order is saved. Check your connection and try again." }
+          : { title: "Order not found", body: "" };
     return (
       <div className="mx-auto max-w-lg px-4 py-24 text-center">
-        <h1 className="font-display text-3xl">Order not found</h1>
-        <Button href="/account/orders" className="mt-6">
-          View orders
-        </Button>
+        <h1 className="font-display text-3xl text-ink">{copy.title}</h1>
+        {copy.body && <p className="mt-2 text-sm text-ink-muted">{copy.body}</p>}
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {failure === "network" && (
+            <Button variant="outline" onClick={() => setAttempt((n) => n + 1)}>
+              Try again
+            </Button>
+          )}
+          {failure === "signIn" ? (
+            <Button href={`/login?callbackUrl=${encodeURIComponent(`/checkout/confirmation?order=${orderNumber ?? ""}`)}`}>
+              Sign in
+            </Button>
+          ) : (
+            <Button href="/account/orders">View orders</Button>
+          )}
+        </div>
       </div>
     );
   }

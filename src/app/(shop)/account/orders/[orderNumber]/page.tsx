@@ -436,7 +436,7 @@ export default function OrderDetailPage() {
       )}
 
       {isCancelled && (
-        <div className="mb-6 rounded-2xl border border-red-100 bg-red-50 p-4 text-sm text-red-700">
+        <div className="mb-6 rounded-2xl border border-red-100 bg-red-50 p-4 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200">
           Order cancelled
           {order.cancelReason ? ` — ${order.cancelReason}` : ""}
         </div>
@@ -459,7 +459,7 @@ export default function OrderDetailPage() {
       )}
 
       {order.deliveryCode?.code && (
-        <div className="mb-6 rounded-2xl border border-brand-200 bg-card p-5 shadow-card text-sm">
+        <div className="mb-6 rounded-2xl border border-brand-200 bg-card p-5 shadow-card text-sm dark:border-brand-500/30">
           <h2 className="font-bold text-ink">Delivery code</h2>
           <p className="mt-2 font-mono text-3xl font-bold tracking-[0.4em] text-ink">
             {order.deliveryCode.code}
@@ -708,7 +708,7 @@ export default function OrderDetailPage() {
                 return (
                   <div
                     key={pid}
-                    className="rounded-2xl border border-emerald-100 bg-emerald-50 p-4 text-sm text-emerald-700"
+                    className="rounded-2xl border border-emerald-100 bg-emerald-50 p-4 text-sm text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
                   >
                     Review submitted for {item.productName}
                   </div>

@@ -98,6 +98,7 @@ export default function RiderRemittancesPage() {
   const [data, setData] = useState<Payload | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const loadingRef = useRef(false);
+  const [loadError, setLoadError] = useState("");
 
   const load = useCallback(async () => {
     if (loadingRef.current) return;
@@ -105,7 +106,14 @@ export default function RiderRemittancesPage() {
     try {
       const res = await fetch("/api/rider/remittances", { cache: "no-store" });
       const json = await res.json().catch(() => ({}));
-      if (json?.success) setData(json.data);
+      if (json?.success) {
+        setData(json.data);
+        setLoadError("");
+      } else {
+        setLoadError(json?.error || "Could not load your cash to remit.");
+      }
+    } catch {
+      setLoadError("You seem to be offline. Check your connection and try again.");
     } finally {
       loadingRef.current = false;
     }
@@ -116,6 +124,21 @@ export default function RiderRemittancesPage() {
     const t = setInterval(() => void load(), 15000);
     return () => clearInterval(t);
   }, [load]);
+
+  if (!data && loadError) {
+    return (
+      <div className="mx-auto max-w-lg rounded-2xl border border-line bg-card p-8 text-center">
+        <p className="text-sm text-ink-muted">{loadError}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="mt-4 rounded-xl border-2 border-line px-4 py-2 text-sm font-semibold text-ink hover:border-brand-300"
+        >
+          Try again
+        </button>
+      </div>
+    );
+  }
 
   if (!data) {
     return (

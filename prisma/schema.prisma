@@ -623,7 +623,13 @@ model Rider {
   user            User?               @relation(fields: [userId], references: [id])
   name            String
   phone           String              @unique
+  /// Home address the rider gave when applying (house / street) and its area.
+  addressLine     String?
+  area            String?
   city            String?
+  /// Optional home pin from the application (not the live position).
+  homeLatitude    Float?
+  homeLongitude   Float?
   vehicleType     String              @default("Bike")
   cnicNumber      String?
   /** Rider selfie / profile photo */

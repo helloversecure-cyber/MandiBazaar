@@ -15,6 +15,7 @@ import {
   HelpCircle,
   TrendingUp,
   ClipboardList,
+  Bell,
 } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import type { NavGroup } from "@/components/dashboard/nav";
@@ -34,6 +35,7 @@ function buildGroups(lists: { show: boolean; count: number }): NavGroup[] {
         { href: "/store-portal/products", label: "Products", icon: Package },
         { href: "/store-portal/deals", label: "Deals", icon: Tag },
         { href: "/store-portal/orders", label: "Orders", icon: ShoppingCart },
+        { href: "/store-portal/notifications", label: "Notifications", short: "Alerts", icon: Bell },
         // W13: customer item lists sent to this store (hidden until list bidding reaches the owner)
         ...(lists.show
           ? [
