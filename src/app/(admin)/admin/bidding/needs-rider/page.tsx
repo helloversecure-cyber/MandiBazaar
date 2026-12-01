@@ -36,13 +36,20 @@ export default function NeedsRiderPage() {
   const [riders, setRiders] = useState<Rider[]>([]);
   const [pick, setPick] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState("");
+  // A failed load keeps the last good list and says so (an empty list would
+  // wrongly read as "nothing needs a rider").
+  const [loadError, setLoadError] = useState("");
 
   const load = useCallback(async () => {
     const d = await fetch("/api/admin/lists?view=needs-rider", { cache: "no-store" })
       .then((r) => r.json())
       .catch(() => null);
-    if (d?.success) setData(d.data);
-    else setData((x) => x ?? { needsRider: [], bidding: [] });
+    if (d?.success) {
+      setData(d.data);
+      setLoadError("");
+    } else {
+      setLoadError(d?.error || "Could not refresh this list. Retrying every 15 seconds.");
+    }
   }, []);
 
   useEffect(() => {
@@ -91,8 +98,17 @@ export default function NeedsRiderPage() {
         Packed list orders where no rider bid, even after bidding was re-opened once. Assign a rider by hand.
       </p>
 
+      {loadError && (
+        <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">
+          {loadError}{" "}
+          <button type="button" className="font-semibold underline" onClick={() => void load()}>
+            Try now
+          </button>
+        </p>
+      )}
+
       {!data ? (
-        <div className="skeleton mt-5 h-40 rounded-2xl" />
+        loadError ? null : <div className="skeleton mt-5 h-40 rounded-2xl" />
       ) : (
         <>
           <section className="mt-5 space-y-3" data-testid="needs-rider">

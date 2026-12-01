@@ -83,7 +83,7 @@ export default function StoreListBidPage() {
     return (
       <div className="mx-auto max-w-3xl">
         <BackLink />
-        <p role="alert" className="mt-4 rounded-2xl bg-red-50 px-4 py-6 text-center text-sm text-red-700">
+        <p role="alert" className="mt-4 rounded-2xl bg-red-50 px-4 py-6 text-center text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">
           {loadError}
         </p>
       </div>
@@ -235,7 +235,7 @@ export default function StoreListBidPage() {
       )}
 
       {notice && (
-        <p role="alert" className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <p role="alert" className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
           {notice}
         </p>
       )}

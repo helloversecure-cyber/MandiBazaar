@@ -162,9 +162,9 @@ function LoginForm() {
               </Link>
             </p>
           )}
-          {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>}
+          {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-500/10">{error}</p>}
           {needsVerify && (
-            <div className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            <div className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
               <button type="button" onClick={resend} className="font-semibold underline">
                 Resend verification email
               </button>
@@ -177,7 +177,7 @@ function LoginForm() {
         </form>
 
         {portal === "admin" && (
-          <div className="mt-4 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+          <div className="mt-4 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
             <p className="font-semibold">Authorized access only</p>
             <p className="mt-1">Use credentials provided by MandiBazaar.</p>
           </div>
@@ -185,7 +185,7 @@ function LoginForm() {
 
         {portal === "rider" && (
           <div className="mt-4 space-y-3">
-            <div className="rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-xs text-emerald-900">
+            <div className="rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-xs text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
               <p className="font-semibold">Rider access</p>
               <p className="mt-1">Sign in with your email and password.</p>
             </div>

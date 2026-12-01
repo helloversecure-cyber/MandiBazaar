@@ -49,6 +49,33 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Form controls follow the theme (QA: white fields in dark mode). Tailwind's
+   preflight leaves their background to the browser, which is white. Utility
+   classes on a field still win (base layer). */
+@layer base {
+  :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="submit"], [type="button"]), select, textarea) {
+    background-color: rgb(var(--c-card));
+    color: rgb(var(--c-ink));
+    border-color: rgb(var(--c-line));
+  }
+  :where(input, textarea)::placeholder {
+    color: rgb(var(--c-ink-subtle));
+  }
+}
+
+/* Older pages hard-code light field backgrounds; keep them readable in dark mode. */
+.dark :is(input, select, textarea):is(.bg-white, .bg-slate-50, .bg-slate-100, .bg-gray-50) {
+  background-color: rgb(var(--c-app));
+  color: rgb(var(--c-ink));
+}
+.dark :is(input, select, textarea):is(.bg-white, .bg-slate-50, .bg-slate-100, .bg-gray-50):focus {
+  background-color: rgb(var(--c-card));
+}
+.dark :is(input, select, textarea).border-slate-200,
+.dark :is(input, select, textarea).border-slate-300 {
+  border-color: rgb(var(--c-line));
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

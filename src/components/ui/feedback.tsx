@@ -118,15 +118,15 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="confirm-title"
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
+            className="w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl ring-1 ring-line"
           >
-            <h2 id="confirm-title" className="text-lg font-bold text-slate-900">
+            <h2 id="confirm-title" className="text-lg font-bold text-ink">
               {dialog.title}
             </h2>
-            {dialog.message ? <div className="mt-2 text-sm text-slate-600">{dialog.message}</div> : null}
+            {dialog.message ? <div className="mt-2 text-sm text-ink-muted">{dialog.message}</div> : null}
             {reasonCfg && (
               <div className="mt-4">
-                <label className="mb-1 block text-sm font-medium text-slate-700" htmlFor="confirm-reason">
+                <label className="mb-1 block text-sm font-medium text-ink-muted" htmlFor="confirm-reason">
                   {reasonCfg.label}
                   {reasonCfg.required ? <span className="ml-0.5 text-red-600">*</span> : null}
                 </label>
@@ -136,19 +136,19 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
                   rows={3}
                   maxLength={reasonCfg.maxLength ?? 500}
                   placeholder={reasonCfg.placeholder}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+                  className="w-full rounded-xl border border-line bg-app px-3 py-2 text-sm text-ink outline-none focus:border-brand-500 focus:bg-card focus:ring-2 focus:ring-brand-100 dark:focus:ring-brand-900/50"
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                 />
                 {reasonCfg.required && reasonCfg.minLength ? (
-                  <p className="mt-1 text-xs text-slate-500">At least {reasonCfg.minLength} characters.</p>
+                  <p className="mt-1 text-xs text-ink-subtle">At least {reasonCfg.minLength} characters.</p>
                 ) : null}
               </div>
             )}
             <div className="mt-6 flex justify-end gap-2">
               <button
                 type="button"
-                className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 max-md:min-h-11"
+                className="rounded-xl px-4 py-2 text-sm font-semibold text-ink-muted hover:bg-app hover:text-ink max-md:min-h-11"
                 onClick={() => close(false)}
               >
                 {dialog.cancelLabel || "Cancel"}

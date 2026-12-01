@@ -39,11 +39,21 @@ type Dash = {
 export default function RiderDashboardPage() {
   const [data, setData] = useState<Dash | null>(null);
   const [msg, setMsg] = useState("");
+  const [loadError, setLoadError] = useState("");
 
   async function load() {
-    const res = await fetch("/api/rider?resource=dashboard");
-    const json = await res.json();
-    if (json.success) setData(json.data);
+    try {
+      const res = await fetch("/api/rider?resource=dashboard", { cache: "no-store" });
+      const json = await res.json();
+      if (json.success) {
+        setData(json.data);
+        setLoadError("");
+      } else {
+        setLoadError(json.error || "Could not load your dashboard.");
+      }
+    } catch {
+      setLoadError("You seem to be offline. Check your connection and try again.");
+    }
   }
 
   useEffect(() => {
@@ -66,36 +76,49 @@ export default function RiderDashboardPage() {
   }
 
   if (!data) {
+    if (loadError) {
+      return (
+        <div className="mx-auto max-w-lg rounded-2xl border border-line bg-card p-8 text-center">
+          <p className="text-sm text-ink-muted">{loadError}</p>
+          <Button className="mt-4" variant="outline" onClick={load}>
+            Try again
+          </Button>
+        </div>
+      );
+    }
     return <p className="text-ink-subtle">Loading…</p>;
   }
 
   // Checked first: the API also sets pendingApproval for a rejected rider.
   if (data.rider.approvalStatus === "REJECTED") {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-red-200 bg-red-50 p-8 text-center">
+      <div className="mx-auto max-w-lg rounded-2xl border border-red-200 bg-red-50 p-8 text-center dark:border-red-500/30 dark:bg-red-500/10">
         <p className="text-4xl">❌</p>
-        <h1 className="mt-3 text-2xl font-extrabold text-red-950">
+        <h1 className="mt-3 text-2xl font-extrabold text-red-950 dark:text-red-100">
           Application rejected
         </h1>
-        <p className="mt-2 text-sm text-red-800">
+        <p className="mt-2 text-sm text-red-800 dark:text-red-200">
           {data.rider.reviewNotes || "Contact MandiBazaar for details."}
         </p>
+        <Button className="mt-6" href="/rider-portal/reapply">
+          Fix and re-apply
+        </Button>
       </div>
     );
   }
 
   if (data.pendingApproval || data.rider.approvalStatus === "PENDING") {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center">
+      <div className="mx-auto max-w-lg rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center dark:border-amber-500/30 dark:bg-amber-500/10">
         <p className="text-4xl">⏳</p>
-        <h1 className="mt-3 text-2xl font-extrabold text-amber-950">
+        <h1 className="mt-3 text-2xl font-extrabold text-amber-950 dark:text-amber-100">
           Waiting for MandiBazaar
         </h1>
-        <p className="mt-2 text-sm text-amber-900">
+        <p className="mt-2 text-sm text-amber-900 dark:text-amber-200">
           Your CNIC, photo, license, bike photos, and account number have been
           sent to MandiBazaar for review. Deliveries will be assigned after approval.
         </p>
-        <p className="mt-4 text-xs text-amber-700">
+        <p className="mt-4 text-xs text-amber-700 dark:text-amber-300">
           {data.rider.name} · {data.rider.phone} · Status: PENDING
         </p>
         <Button className="mt-6" variant="outline" onClick={load}>

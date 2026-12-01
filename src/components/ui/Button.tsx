@@ -26,9 +26,9 @@ export function Button({
     secondary:
       "bg-accent-500 text-white shadow-sm hover:bg-accent-600 active:scale-[0.98]",
     deal: "bg-deal-gradient text-white shadow-sm hover:opacity-95 active:scale-[0.98]",
-    ghost: "bg-transparent text-slate-700 hover:bg-slate-100",
+    ghost: "bg-transparent text-ink-muted hover:bg-app hover:text-ink",
     outline:
-      "border-2 border-slate-200 bg-white text-slate-800 hover:border-brand-300 hover:bg-brand-50",
+      "border-2 border-line bg-card text-ink hover:border-brand-300 hover:bg-brand-50 dark:hover:border-brand-500/50 dark:hover:bg-brand-500/10",
   };
   const cls = cn(base, sizes[size], variants[variant], className);
   if (href) {

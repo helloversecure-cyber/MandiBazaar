@@ -112,7 +112,7 @@ export function OnboardingFlow({
 
   if (!ready) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center text-slate-500">
+      <div className="flex min-h-[70vh] items-center justify-center text-ink-subtle">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Loading your progress…
       </div>
     );
@@ -140,7 +140,7 @@ export function OnboardingFlow({
 
   return (
     <div className="mx-auto flex min-h-[85vh] max-w-xl flex-col justify-center px-4 py-8">
-      <div className="overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card">
+      <div className="overflow-hidden rounded-2xl border border-surface-border bg-card shadow-card">
         {/* Header */}
         <div className="bg-brand-gradient px-6 py-7 text-white">
           <div className="flex items-start justify-between gap-3">
@@ -165,7 +165,7 @@ export function OnboardingFlow({
               </p>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/20">
                 <div
-                  className="h-full rounded-full bg-white transition-all duration-300"
+                  className="h-full rounded-full bg-card transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -179,7 +179,7 @@ export function OnboardingFlow({
         </div>
 
         {/* Step nav pills */}
-        <div className="flex gap-1 overflow-x-auto border-b border-surface-border bg-slate-50 px-3 py-2">
+        <div className="flex gap-1 overflow-x-auto border-b border-surface-border bg-app px-3 py-2">
           {steps.map((s, i) => (
             <button
               key={i}
@@ -201,14 +201,14 @@ export function OnboardingFlow({
 
         {/* Content */}
         <div className="px-6 py-7">
-          <h2 className="text-2xl font-extrabold text-slate-900">{current.title}</h2>
-          <p className="mt-3 leading-relaxed text-slate-600">{current.description}</p>
+          <h2 className="text-2xl font-extrabold text-ink">{current.title}</h2>
+          <p className="mt-3 leading-relaxed text-ink-muted">{current.description}</p>
 
           {current.bullets && current.bullets.length > 0 && (
             <ul className="mt-5 space-y-2.5">
               {current.bullets.map((b, i) => (
-                <li key={i} className="flex gap-2.5 text-sm text-slate-700">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-700">
+                <li key={i} className="flex gap-2.5 text-sm text-ink-muted">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-200">
                     ✓
                   </span>
                   <span>{b}</span>
@@ -218,7 +218,7 @@ export function OnboardingFlow({
           )}
 
           {current.tip && (
-            <div className="mt-5 flex gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <div className="mt-5 flex gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <span>{current.tip}</span>
             </div>
@@ -242,7 +242,7 @@ export function OnboardingFlow({
             type="button"
             disabled={step === 0 || loading}
             onClick={() => go(step - 1)}
-            className="flex items-center gap-1 text-sm font-semibold text-slate-500 disabled:opacity-40"
+            className="flex items-center gap-1 text-sm font-semibold text-ink-subtle disabled:opacity-40"
           >
             <ChevronLeft className="h-4 w-4" />
             Back
@@ -254,7 +254,7 @@ export function OnboardingFlow({
                 type="button"
                 onClick={() => void handleSkip()}
                 disabled={loading}
-                className="text-xs font-medium text-slate-500 hover:text-slate-700"
+                className="text-xs font-medium text-ink-subtle hover:text-slate-700"
               >
                 Skip
               </button>

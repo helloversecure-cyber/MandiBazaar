@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth/auth";
 import { prisma } from "@/lib/db";
 import { apiError, apiSuccess } from "@/lib/utils";
+import { notificationHref } from "@/lib/notifications/links";
 
 export async function GET() {
   try {
@@ -14,11 +15,18 @@ export async function GET() {
       },
       orderBy: { createdAt: "desc" },
       take: 50,
+      include: { order: { select: { orderNumber: true } } },
     });
 
-    const mapped = items.map((n) => {
+    const role = session.user.role as string | undefined;
+    const mapped = items.map(({ order, ...n }) => {
       const meta = (n.metadata || {}) as { read?: boolean };
-      return { ...n, read: Boolean(meta.read) };
+      return {
+        ...n,
+        read: Boolean(meta.read),
+        // Screen to open when tapped (order, list, delivery request…).
+        href: notificationHref(role, { type: n.type, metadata: n.metadata, orderNumber: order?.orderNumber }),
+      };
     });
 
     return apiSuccess({

@@ -13,6 +13,7 @@ import { PK_CITIES, VEHICLE_TYPES } from "@/lib/validators/pk";
 import { RIDER_DOC_FIELDS, validateRiderSignup } from "@/lib/validators/signup-forms";
 import { formatMobile } from "@/lib/forms/masks";
 import { VerifyEmailNotice } from "@/components/auth/VerifyEmailNotice";
+import { RIDER_DOC_UI as DOC_UI } from "@/components/rider/rider-docs";
 import { LocationPicker } from "@/components/geo/LocationPicker";
 
 type RiderForm = {
@@ -39,22 +40,6 @@ type RiderForm = {
   bikeCardUrl: string;
 };
 
-const DOC_UI: Record<
-  (typeof RIDER_DOC_FIELDS)[number][0],
-  { label: string; kind: "profile" | "business"; capture?: "user"; hint?: string }
-> = {
-  photoUrl: {
-    label: "Rider photo (selfie)",
-    kind: "profile",
-    capture: "user",
-    hint: "Camera opens for a live selfie · optimized to ≤1MB",
-  },
-  cnicUrl: { label: "CNIC front", kind: "business" },
-  cnicBackUrl: { label: "CNIC back", kind: "business" },
-  licenseUrl: { label: "Driving licence photo", kind: "business" },
-  bikeUrl: { label: "Bike / vehicle photo", kind: "business" },
-  bikeCardUrl: { label: "Bike card (registration / RC)", kind: "business" },
-};
 
 export default function RiderRegisterPage() {
   const [form, setForm] = useState<RiderForm>({

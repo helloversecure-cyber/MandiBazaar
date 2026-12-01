@@ -30,11 +30,18 @@ import {
 } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import type { NavGroup } from "@/components/dashboard/nav";
+import { canSeeAdminNav } from "@/lib/admin/nav-access";
 
 /** Items waiting for review, shown as nav badges (QA P4). */
 type ReviewCounts = { stores: number; products: number; productChanges: number; riders: number; needsRider?: number };
 
 const ADMIN_PRIMARY = ["/admin", "/admin/orders", "/admin/stores", "/admin/finance"];
+
+function forRole(groups: NavGroup[], role: string | null | undefined): NavGroup[] {
+  return groups
+    .map((g) => ({ ...g, items: g.items.filter((i) => canSeeAdminNav(role, i.href)) }))
+    .filter((g) => g.items.length > 0);
+}
 
 function buildGroups(c: ReviewCounts | null): NavGroup[] {
   const storeBadge = c && c.stores > 0 ? c.stores : undefined;
@@ -171,7 +178,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       portalLabel="Admin portal"
       portalIcon={LayoutDashboard}
       rootHref="/admin"
-      groups={buildGroups(counts)}
+      groups={forRole(buildGroups(counts), session?.user?.role)}
       primaryHrefs={ADMIN_PRIMARY}
       user={{ name: session?.user?.name, role: session?.user?.role }}
       onSignOut={() => signOut({ callbackUrl: "/login?portal=admin" })}

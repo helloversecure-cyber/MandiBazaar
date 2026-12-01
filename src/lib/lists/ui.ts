@@ -171,7 +171,7 @@ export function listStatusInfo(status: string): { label: string; tone: Tone; hel
     case "BIDDING":
       return { label: "Waiting for offers", tone: "info", help: "Nearby stores are looking at your list." };
     case "ACCEPTED":
-      return { label: "Order placed", tone: "success", help: "You accepted an offer. Your order is on its way." };
+      return { label: "Order placed", tone: "success", help: "You accepted an offer. The store is preparing your order." };
     case "CANCELLED":
       return { label: "Cancelled", tone: "neutral", help: "You cancelled this list." };
     case "NO_STORES":

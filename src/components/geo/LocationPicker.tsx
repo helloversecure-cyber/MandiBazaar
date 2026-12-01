@@ -67,7 +67,7 @@ export function LocationPicker({
     );
   }
 
-  const base = "w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2";
+  const base = "w-full rounded-xl border bg-app px-4 py-3 text-sm text-ink outline-none focus:bg-card focus:ring-2";
 
   return (
     <div className="space-y-2" data-field="latitude">
