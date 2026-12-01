@@ -17,7 +17,7 @@ export function FieldLabel({
   children,
   required,
   htmlFor,
-  className = "mb-1 block text-sm font-medium text-slate-700",
+  className = "mb-1 block text-sm font-medium text-ink-muted",
 }: {
   children: ReactNode;
   required?: boolean;
