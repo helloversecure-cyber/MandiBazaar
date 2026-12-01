@@ -876,16 +876,26 @@ async function updateRiderProfile(
     data.bankName = null;
   }
 
-  const nextAccount = data.accountNumber !== undefined ? (data.accountNumber as string | null) : rider.accountNumber;
-  const nextJazz = data.jazzCashNumber !== undefined ? (data.jazzCashNumber as string | null) : rider.jazzCashNumber;
-  if (!nextAccount && !nextJazz) {
-    return apiFieldErrors({
-      accountNumber: "Keep at least one payout method: a bank account or a JazzCash number",
-    });
-  }
-  const nextTitle = data.accountTitle !== undefined ? (data.accountTitle as string | null) : rider.accountTitle;
-  if (!nextTitle) {
-    return apiFieldErrors({ accountTitle: "Enter the account holder's name" });
+  // Payout rules apply only when payout details change: a rider without saved
+  // payout details (e.g. added by an admin) can still update their address or
+  // vehicle (QA).
+  const payoutTouched =
+    data.accountNumber !== undefined ||
+    data.jazzCashNumber !== undefined ||
+    data.accountTitle !== undefined ||
+    data.bankName !== undefined;
+  if (payoutTouched) {
+    const nextAccount = data.accountNumber !== undefined ? (data.accountNumber as string | null) : rider.accountNumber;
+    const nextJazz = data.jazzCashNumber !== undefined ? (data.jazzCashNumber as string | null) : rider.jazzCashNumber;
+    if (!nextAccount && !nextJazz) {
+      return apiFieldErrors({
+        accountNumber: "Keep at least one payout method: a bank account or a JazzCash number",
+      });
+    }
+    const nextTitle = data.accountTitle !== undefined ? (data.accountTitle as string | null) : rider.accountTitle;
+    if (!nextTitle) {
+      return apiFieldErrors({ accountTitle: "Enter the account holder's name" });
+    }
   }
   if (Object.keys(data).length === 0) return apiError("No changes to save", 400);
 
